@@ -6,6 +6,8 @@ This project builds and runs Chromium on the ARM64 x-kernel operating system wit
 
 当前正式跑分使用 **T26 Watchdog Off v2**，保留 Crashpad 与 ext4 日志缓冲分配回退。麒麟 ARM64 KVM 上完整验收 7/7，每轮 11/11。[当前交付说明](submission/README.md) · [验收数据](submission/local-finals-t23/evidence/t26-watchdog-off-v2/comparison.json)。
 
+项目维护：[youyi-x](https://github.com/youyi-x) · [Gitee](https://gitee.com/xyy12589865)
+
 ## 下载正式运行包
 
 [T26 Watchdog Off v2 · GitHub Releases](https://github.com/youyi-x/x-kernel-chromium/releases/tag/t26-watchdog-off-v2)
