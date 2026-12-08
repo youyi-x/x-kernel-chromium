@@ -5,7 +5,7 @@
 ## 1. 基准和现有证据
 
 - 显示绑定去重已经消除了重复 `SET_SCANOUT`，19 次诊断里单次往返中位数为 **80.8 µs**。局部传输将同样 9 次打字更新的像素量从 **36.86 MB 降到 4.55 MB**，第二对打字回显的 P95 上界仍慢 **218 ms**。该轮滚动两对更快，诊断里的滚动仍走整帧，归因待证。两个候选继续隔离。 [显示提交去重](../t23-display-submit-20261123.md) · [局部传输](../t23-dirtyfb-20261123.md)
-- 旧 Windows 追踪的 T23 软件合成 `Display::DrawAndSwap` 中位数为 **196.538 ms**，`SoftwareRenderer::DoDrawQuad` 为 **193.774 ms**。Mesa 候选的 `DrawAndSwap` 为 **6.380 ms**，GPU 换缓冲为 **169.525 ms**。事件可能包含或跨线程重叠。旧带帧号实验的两个大画面窗口共有 **767** 个源帧槽，浏览器计数为 **175** 次提交，仅一个窗口通过桌面匹配。优先补齐同帧证据，确定损失发生在提交前还是其后。 [OVERVIEW §7.58](../../OVERVIEW-20261111.md)
+- 旧 Windows 追踪的 T23 软件合成 `Display::DrawAndSwap` 中位数为 **196.538 ms**，`SoftwareRenderer::DoDrawQuad` 为 **193.774 ms**。Mesa 候选的 `DrawAndSwap` 为 **6.380 ms**，GPU 换缓冲为 **169.525 ms**。事件可能包含或跨线程重叠。旧带帧号实验的两个大画面窗口共有 **767** 个源帧槽，浏览器计数为 **175** 次提交，仅一个窗口通过桌面匹配。优先补齐同帧证据，确定损失发生在提交前还是其后。 [OVERVIEW §7.58](https://github.com/youyi-x/x-kernel-chromium/blob/84f6d37d4b5cf47335f3ab23d00f21ecfe52a378/OVERVIEW-20261111.md)
 - 使用与 `for github` 同级的 `release-20261123/recipient-r2/unpacked/complete/local-finals-t23/`。校验 manifest `ff224150e2a490b4f9531e77174bb822514ebb0c8ad6ef42861b072b37925448`、内核 `e9f55c765022fc4f0095e2c5b08da760600dfe7787bccc60ac561f4bf6003e9b`、盘、指定页及入口。固定同一 Windows 主机、QEMU 版本、TCG、1280×800、4 vCPU 和 standard 参数。单 QEMU 串行、盘用 snapshot，记录实际命令、宿主负载与采集器身份。
 - 原始输出放到同级 `expriment-perf/runs/t23-frame-pipeline-20261123/<UTC批次ID>/`。开场前保存配置、素材散列、顺序、采集开关和护栏。保留全部尝试和失效原因。所有候选维持 `merge_allowed=false`，发布切换与对外发送仍走原批准流程。
 

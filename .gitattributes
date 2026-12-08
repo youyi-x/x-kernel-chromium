@@ -15,3 +15,6 @@
 *.docx   binary
 
 patches/** diff=patch
+
+# The runtime manifest hashes this launcher byte for byte.
+submission/local-finals-t23/run.ps1 text eol=lf

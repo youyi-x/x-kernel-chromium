@@ -10,7 +10,7 @@
 `x-kernel-solution.patch` 是对着赛题基线 `d3a6ec9` 写的。上游 `main` 已经比它新了 31 个提交，
 42 个文件里只有 6 个新增文件还能打上，其余全部冲突。直接提这个补丁，评审无法合并。
 
-`port-to-main/` 里的补丁是**重新生成的**：逐文件算 `diff(当前 main → 我们的改动后文件)`，
+`port-to-main/` 里的补丁是**重新生成的**：逐文件算 `diff(当前 main → 修改后的文件)`，
 只保留"不会回退 main 已有内容"的文件。因此每个都能打在 `main` 上。
 
 ## 当前 PR 状态
@@ -22,13 +22,13 @@
 | Gitee **!1039** | `pr-b-drm-legacy-modeset`：legacy ADDFB、MODE_CURSOR、SET_CLIENT_CAP、DIRTYFB→ENOENT + 回归用例 | ✅ **已合入 `main`**（2026-10-18），6 文件 / +900 −9 |
 | Gitee **!1050** | `pr-g-drm-set-property`：MODE_SETPROPERTY、MODE_OBJ_SETPROPERTY | ✅ **已合入 `main`**（2026-10-19），5 文件 / +496 −0 |
 | Gitee **!1059** | `pr-f-gem-close-closefb`：GEM_CLOSE、MODE_CLOSEFB | ✅ **已合入 `main`**（2026-10-19），5 文件 / +725 −16 |
-| Gitee !1035 | `pr-a-aarch64-sctlr-uct-uci`：EL0 读 `CTR_EL0` 不再 SIGILL | ⛔ 不计分：CI 29 项全绿，但上游告知同一问题已有两个更早 PR |
-| Gitee !1049 | `pr-c-tcp-keepalive`：TCP keep-alive 三选项 | ⛔ 不计分：被 `!994` 取代（后者已合入，实现 KEEPIDLE，其余返回 `ENOPROTOOPT`） |
-| Gitee !1058 | `pr-d-tmpfs-modes`：`/dev/shm`、`/tmp` → 1777 | ⛔ 不计分：测试通过（2/1 人）、代码问题 0，但上游已有重合实现，作者关闭 |
+| Gitee !1035 | `pr-a-aarch64-sctlr-uct-uci`：EL0 读 `CTR_EL0` 不再 SIGILL | 已关闭，CI 29 项通过，上游已有两个更早的同类 PR |
+| Gitee !1049 | `pr-c-tcp-keepalive`：TCP keep-alive 三选项 | 被 `!994` 取代，后者已合入并实现 KEEPIDLE，其余返回 `ENOPROTOOPT` |
+| Gitee !1058 | `pr-d-tmpfs-modes`：`/dev/shm`、`/tmp` → 1777 | 作者已关闭，上游已有同类实现 |
 
 > **SCM_RIGHTS 已被上游合并**，不要再提交。当前 `main` 的 `net/knet/src/unix/stream.rs` 已有
 > `deliver_peeked` / `ancillary_discarded` / `AncillaryData` 以及"Attach ancillary records BEFORE
-> publishing the bytes"的注释。若这是队友提交的，团队已经拿到该项，不必重复。
+> publishing the bytes"的注释。
 
 ## 补丁目录
 
@@ -45,7 +45,7 @@
 
 | 补丁 | 内容 | 上游状态 |
 |---|---|---|
-| `pr-a-aarch64-sctlr-uct-uci.patch` | SCTLR_EL1.UCT/UCI | !1035 已关闭，不计分 |
+| `pr-a-aarch64-sctlr-uct-uci.patch` | SCTLR_EL1.UCT/UCI | !1035 已关闭 |
 | `pr-b-drm-legacy-modeset.patch` | DRM legacy modeset + 回归 | !1039 已合并 |
 | `pr-c-tcp-keepalive.patch` | TCP_KEEPIDLE/INTVL/CNT | !1049 被 !994 取代 |
 | `pr-d-tmpfs-modes.patch` | tmpfs 1777 | !1058 已关闭 |

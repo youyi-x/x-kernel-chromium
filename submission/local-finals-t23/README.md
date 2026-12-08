@@ -1,4 +1,4 @@
-# T25 Chromium 决赛运行环境
+# Chromium 运行环境
 
 本包在 x-kernel 上运行 Xorg/JWM 和 Chromium 142，包含 2 GiB AArch64 客机镜像、发布内核、指定测试页及一键验收入口。QEMU 使用快照。Fast2D 是指定 2D 页面默认测量模式，显式使用 `-Fast2D` 或 `--fast-2d`。省略模式参数进入 standard 通用兼容模式。
 
@@ -28,7 +28,7 @@ sh run.sh --accel kvm
 
 环境要求与 TCG 入口见 [Linux 运行说明](LINUX.md)。运行文件和实测证据的完整性清单见 [manifest.json](manifest.json)；其中清单文件本身的校验值由外层交付报告记录。
 
-## T25 原内核的 Kylin D3000M ARM64 KVM 实测
+## 历史记录：T25 内核在麒麟 ARM64 KVM 上的实测
 
 T25 在 Kylin V10 SP1、QEMU 11.1.3、4 vCPU、4 GiB、GICv3 下以快照运行。正式批次按区块交错运行 D6-001、T24 两模式和 T25 两模式，每组均为 5/5 有效启动。百分比为同组中位数改善。
 
@@ -56,4 +56,4 @@ Niri / VirGL 桌面在同一 Kylin ARM64 KVM 主机上完成三个分辨率的 S
 | 2560×1440（1.25×） | 18.972 s | 3.99 FPS | 6.55 FPS | 3.4 FPS / 73.9% | 48.6% / 4,573,696 B | PASS |
 | 3840×2160（2.0×） | 27.801 s | 2.64 FPS | 5.31 FPS | 2.5 FPS / 79.5% | 16.5% / 4,373,892 B | PASS |
 
-4K 为现场主展示，整数缩放下 Overview 正常。2K 的 1.25× 分数缩放会使 Overview 的 Fluid 缩略图出现横向条纹，聚焦窗口清晰。
+4K 整数缩放下的 Overview 正常。2K 的 1.25× 分数缩放会使 Overview 的 Fluid 缩略图出现横向条纹，聚焦窗口清晰。

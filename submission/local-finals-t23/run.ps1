@@ -10,7 +10,7 @@ if (-not $Out) {
     $parent = Split-Path -Parent $PSScriptRoot
     $repo = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
     if ((Split-Path -Leaf $parent) -eq 'submission' -and
-        (Test-Path -LiteralPath (Join-Path $repo 'OVERVIEW-20261111.md'))) {
+        (Test-Path -LiteralPath (Join-Path $repo 'kernel/Cargo.toml') -PathType Leaf)) {
         $Out = Join-Path $repo 'runs/t23'
     } else {
         $Out = Join-Path $parent 'runs/t23'

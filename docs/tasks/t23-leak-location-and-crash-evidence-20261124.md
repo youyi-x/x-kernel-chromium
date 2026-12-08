@@ -1,6 +1,6 @@
 # T23 泄漏定位与崩溃取证续接任务书
 
-2026-11-24。按 OVERVIEW §5.2 和 §7.87 执行。受控 Chromium 崩溃定位已有两场各 9 个栈位置。本轮优先交付可复算的内存泄漏定位证据，同时续接自然故障与标准 minidump。 [评分与项目状态](../../OVERVIEW-20261111.md) · [最新崩溃取证验收](../t23-chromium-minidump-validation-20261124.md)
+2026-11-24。按 OVERVIEW §5.2 和 §7.87 执行。受控 Chromium 崩溃定位已有两场各 9 个栈位置。本轮优先交付可复算的内存泄漏定位证据，同时续接自然故障与标准 minidump。 [评分与项目状态](https://github.com/youyi-x/x-kernel-chromium/blob/84f6d37d4b5cf47335f3ab23d00f21ecfe52a378/OVERVIEW-20261111.md) · [最新崩溃取证验收](../t23-chromium-minidump-validation-20261124.md)
 
 ## 1. 工作区和运行授权
 

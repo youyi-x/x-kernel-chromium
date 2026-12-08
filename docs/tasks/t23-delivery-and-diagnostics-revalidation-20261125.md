@@ -1,6 +1,6 @@
 # T23 交付与诊断复验任务书
 
-2026-11-25，香港时间。按 P0 → P1 → P2 → P3 执行。先恢复本地交付验收，再复验诊断能力。可用于材料的现成证据包括两场受控 Chromium 各 9 个栈位置、受控泄漏正负对照和已验证的输入短窗。 [项目总览](../../OVERVIEW-20261111.md#788-t23-泄漏定位与标准转储续接2026-11-25) · [上一轮任务书](t23-leak-location-and-crash-evidence-20261124.md)
+2026-11-25，香港时间。按 P0 → P1 → P2 → P3 执行。先恢复本地交付验收，再复验诊断能力。可用于材料的现成证据包括两场受控 Chromium 各 9 个栈位置、受控泄漏正负对照和已验证的输入短窗。 [项目总览](https://github.com/youyi-x/x-kernel-chromium/blob/84f6d37d4b5cf47335f3ab23d00f21ecfe52a378/OVERVIEW-20261111.md#788-t23-泄漏定位与标准转储续接2026-11-25) · [上一轮任务书](t23-leak-location-and-crash-evidence-20261124.md)
 
 ## 工作区与运行规则
 
@@ -19,7 +19,7 @@
 
 1. 把 §7.88 和 §8 三处指向发布目录外的引用换成仓库内相对链接。新增一份简明验收摘要，列出可复算的结果、文件散列、原件索引与未闭合项。实验室绝对位置可写在摘要的路径表中，分发包引用须落在发布树内。
 2. 在 §7.88 和 §8 将 786 B 文件裁决改为 `MINIDUMP_PARTIAL_READBACK`。保留 168 B 异常流、四个 ARM64 寄存器和原 16/16 检查实际覆盖范围，记录本轮复核发现的结构缺口。受控泄漏行补记 renderer 身份缺失及快照保留路径边界，60 秒输入结果按短窗统计。保留两场受控 9 帧证据和新版评分原有口径。
-3. 从发布根执行 `python -B tests/check_delivery_links.py --dir submission/local-finals-t23 --docs OVERVIEW-20261111.md` 和 `python -B tests/final_acceptance.py --dir submission/local-finals-t23`。保存日志。**验收为链接 0 缺失、0 越出发布根，包验收 5/5。** 完成后即可交付文档与已验收的正式包，后续诊断单列。
+3. 从发布根执行 `python -B tests/check_delivery_links.py --dir submission/local-finals-t23 --docs README.md` 和 `python -B tests/final_acceptance.py --dir submission/local-finals-t23`。保存日志。**验收为链接 0 缺失、0 越出发布根，包验收 5/5。** 完成后即可交付文档与已验收的正式包，后续诊断单列。
 
 ## P1 复验派生 minidump
 

@@ -7,7 +7,6 @@
 | 材料 | 路径 |
 | --- | --- |
 | 仓库根目录总览 | [README.md](../README.md) |
-| 项目技术概论与演进汇总 | [OVERVIEW-20261111.md](../OVERVIEW-20261111.md) |
 | 性能与稳定性数据汇总 | [docs/t23-current-numbers.md](t23-current-numbers.md) |
 | 当前正式运行包说明 | [submission/local-finals-t23/README.md](../submission/local-finals-t23/README.md) |
 | Linux / ARM64 KVM 使用指南 | [docs/t23-linux-kvm.md](t23-linux-kvm.md) |

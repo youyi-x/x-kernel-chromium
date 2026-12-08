@@ -34,7 +34,7 @@
 | T23 原始三臂本地同窗 | 每臂尝试 **6**，D6/默认/Fast2D 各有效 **5/6、6/6、6/6**，对 D6 有 **5 个共同有效配对**。默认首帧/页面 **17.40% / 12.76%**，Fast2D **27.23% / 44.83%**。默认首帧 95% 区间 **12.10%–21.10%**，Fast2D 页面区间 **36.03%–60.72%**。 |
 | T23 独立复跑 | 同分母与同模式另列，默认 **15.99% / 14.17%**，Fast2D **24.15% / 46.83%**。复跑窗口的外部 QEMU 并行事实随证据保留。 |
 
-同时列出 T23 发布对照的冷启动有效率、默认彩排 F2 **14/14**、F4 **1800.57 s / 10 次 / 0 崩溃**、整客机 R55 **1,132,130,304 B** 与进程峰值 PSS **424,390 kB**。内存值标记为该场彩排值。`1.209 GB` 属另一 GPU 实验记录。T23 评分按默认和 Fast2D 两种申报口径分别计算，优化项目按归因单列，现场资格、16 分排名和 10 分答辩留空。默认 15% 档分开呈现点估计与区间结论。三项上游合并状态已通过 Gitee 公共 API 核对。 [历史与当前对照](../../OVERVIEW-20261111.md) · [T23 原批](../../runs/t23-submission-20261125/first-runnable-comparison/summary.json) · [独立复跑](../../runs/t23-submission-20261125/RERUN-REPORT.md) · [彩排](../../runs/t23-submission-20261125/local-rehearsal/summary.json) · [PR !1039](https://gitee.com/openkylin/x-kernel/pulls/1039) · [PR !1050](https://gitee.com/openkylin/x-kernel/pulls/1050) · [PR !1059](https://gitee.com/openkylin/x-kernel/pulls/1059)
+同时列出 T23 发布对照的冷启动有效率、默认彩排 F2 **14/14**、F4 **1800.57 s / 10 次 / 0 崩溃**、整客机 R55 **1,132,130,304 B** 与进程峰值 PSS **424,390 kB**。内存值标记为该场彩排值。`1.209 GB` 属另一 GPU 实验记录。T23 评分按默认和 Fast2D 两种申报口径分别计算，优化项目按归因单列，现场资格、16 分排名和 10 分答辩留空。默认 15% 档分开呈现点估计与区间结论。三项上游合并状态已通过 Gitee 公共 API 核对。 [历史与当前对照](https://github.com/youyi-x/x-kernel-chromium/blob/84f6d37d4b5cf47335f3ab23d00f21ecfe52a378/OVERVIEW-20261111.md) · [T23 原批](../../runs/t23-submission-20261125/first-runnable-comparison/summary.json) · [独立复跑](../../runs/t23-submission-20261125/RERUN-REPORT.md) · [彩排](../../runs/t23-submission-20261125/local-rehearsal/summary.json) · [PR !1039](https://gitee.com/openkylin/x-kernel/pulls/1039) · [PR !1050](https://gitee.com/openkylin/x-kernel/pulls/1050) · [PR !1059](https://gitee.com/openkylin/x-kernel/pulls/1059)
 
 **产物。** 建立一个受版本控制的材料索引与权威数字表，由同一数据源生成 T23 的 `evidence/benchmark-data.json`、`evidence/optimization.json` 和 `evidence/score.json`，逐项核对分值区间相加。补齐当前 OVERVIEW、根 README、`docs/performance.md`、`docs/verification.md`、任务书 22–36 索引和 `submission/README.md` 的当前状态及历史批次标题。T20/T22 冻结材料通过现行文档的注记说明历史来源。稳定性只做同窗对照，失败场均有分母，工具失败、CDP 测量无效及应用停滞分类保留。
 
@@ -55,7 +55,7 @@
 
 1. **T23 正式首启。** P0 本地发布候选验收后，用 `coldstart20.py` 的首尝试、无恢复、串行和失败即停协议验证默认 T23。该脚本默认指向旧内核、旧盘和旧启动链，先在隔离适配中证明每场使用实际 T23 清单和启动模式，标准与产物保持可核。发生失败记录已跑和计划分母，保留事件签名与原件。若仅能用交付单次验收编排二十场，按独立的交付入口二十场批次报告，原协议状态保留。 [首启工具](../../tests/coldstart20.py)
 2. **真实故障取证。** 复核历史实际故障的 PID、故障 PC、Build ID 及是否有同场地址映射。只在身份和故障地址映射闭合时给出确定符号；完整栈和 minidump 分别按实际产物结论。发布期间自然出现故障时优先保留同场最小证据。首键延迟用已保存的输入分段和页面回显原件作为当前边界。 [故障证据与限制](../../runs/t23-submission-20261125/P1-crash-symbolization.md) · [首键报告](../../runs/t23-submission-20261125/first-key/summary.json)
-3. **renderer、内存和 WebGL。** 当前版本先核对 renderer 完成时标与真实被观测事件，PSS 继续列指定进程树，整客机 R55 单列，D6 PSS 空值保留。按标准、Fast2D、隔离软件 GL 三种配置分别报告 WebGL 结果。如果继续优化，只挑一个有同配置证据的变量，在独立试验包验收后再评估发布。时间不足则保留缺口和原方案。 [性能口径](../../OVERVIEW-20261111.md) · [隔离 WebGL 对照](../../runs/t23-submission-20261125/webgl-x11-blocklist/summary.json)
+3. **renderer、内存和 WebGL。** 当前版本先核对 renderer 完成时标与真实被观测事件，PSS 继续列指定进程树，整客机 R55 单列，D6 PSS 空值保留。按标准、Fast2D、隔离软件 GL 三种配置分别报告 WebGL 结果。如果继续优化，只挑一个有同配置证据的变量，在独立试验包验收后再评估发布。时间不足则保留缺口和原方案。 [性能口径](https://github.com/youyi-x/x-kernel-chromium/blob/84f6d37d4b5cf47335f3ab23d00f21ecfe52a378/OVERVIEW-20261111.md) · [隔离 WebGL 对照](../../runs/t23-submission-20261125/webgl-x11-blocklist/summary.json)
 
 ## 6. 交付验收与排程
 

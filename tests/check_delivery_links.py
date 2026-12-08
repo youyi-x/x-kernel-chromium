@@ -10,7 +10,7 @@ mention old paths that must stay as written.
 
 Usage:
   python tests/check_delivery_links.py --dir submission/local-finals-t23
-  python tests/check_delivery_links.py --dir ... --docs OVERVIEW-20261111.md,README.md
+  python tests/check_delivery_links.py --dir ... --docs README.md
 Exit 0 only when missing == 0 and outside_release == 0.
 """
 from __future__ import annotations
@@ -25,8 +25,6 @@ from urllib.parse import unquote
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LINK = re.compile(r'\[[^\]]*\]\((<[^>\r\n]+>|(?:[^()\r\n]|\([^()\r\n]*\))+)\)')
 PUBLIC_DOCS = (
-    'OVERVIEW-20261111.md',
-    'STATE.md',
     'README.md',
     'submission/README.md',
     'docs/performance.md',

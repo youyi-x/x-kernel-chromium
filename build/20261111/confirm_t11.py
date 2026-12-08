@@ -7,6 +7,7 @@ consoles, then compared with the summary.
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(r"D:\x-kernel-dsh-bridge\submission\for github")
@@ -127,14 +128,17 @@ for p in T03.rglob("*.json"):
         bad_json.append(f"{p.name}: {exc}")
 check("F.json_parse", not bad_json, bad_json[:3])
 
-for name, path in (("OVERVIEW", ROOT / "OVERVIEW-20261111.md"),
-                   ("README", ROOT / "docs/20261111/README.md"),
-                   ("STATE", ROOT / "STATE.md")):
-    text = read(path)
+historical_docs_commit = "84f6d37d4b5cf47335f3ab23d00f21ecfe52a378"
+sync_docs = {"README": read(ROOT / "docs/20261111/README.md")}
+for name, path in (("OVERVIEW", "OVERVIEW-20261111.md"), ("STATE", "STATE.md")):
+    sync_docs[name] = subprocess.run(
+        ["git", "show", f"{historical_docs_commit}:{path}"], cwd=ROOT,
+        check=True, capture_output=True, text=True, encoding="utf-8",
+    ).stdout
+for name, text in sync_docs.items():
     check(f"G.synced.{name}", "acceptance-review-t11" in text and "FORMAL_MEASUREMENT_BLOCKED" in text,
           "verdict and acceptance cited")
 
-import subprocess
 q = subprocess.run(["tasklist", "/FI", "IMAGENAME eq qemu-system-aarch64.exe"], capture_output=True)
 left = "qemu-system-aarch64.exe" in q.stdout.decode("utf-8", "replace")
 check("H.no_qemu_left", not left, "tasklist")

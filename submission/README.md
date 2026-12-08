@@ -1,4 +1,4 @@
-# T26 正式交付
+# T26 运行与复现
 
 当前发布版本为 **T26 Watchdog Off v2**。源码、机制说明与验收记录在 [local-finals-t23](local-finals-t23/README.md)。这是历史运行目录名，实际使用 T26 内核。
 
@@ -19,6 +19,17 @@ sha256sum --quiet -c SHA256SUMS
 ```
 
 在图形启动器选 KVM 后，可运行预检、Fast2D 或 Standard。启动器的桌面入口可运行 Niri。商店独立入口为 `./start-store.sh`。
+
+## Windows PowerShell
+
+在运行目录执行。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 -Fast2D -CheckOnly
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 -Fast2D
+```
+
+Standard 模式省略 `-Fast2D`。
 
 ## 源码与验收
 

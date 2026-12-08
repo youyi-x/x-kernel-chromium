@@ -13,8 +13,8 @@ The files under kernel-changes/ are modified versions of upstream files and
 retain their original SPDX headers.  The patches under patches/ are provided
 under the same license.
 
-The three HTML pages under pages/ were supplied by the competition organisers
-for acceptance testing; they are included here unchanged for reproducibility.
+The three HTML pages under pages/ are externally supplied benchmark fixtures.
+They are included as supplied for reproducibility.
 
 QEMU is used as an external tool and is not distributed in this repository.
 Chromium, Xorg, JWM and the guest user space are part of the separately

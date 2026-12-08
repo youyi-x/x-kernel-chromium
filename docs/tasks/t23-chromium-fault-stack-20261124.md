@@ -37,4 +37,4 @@ P0 通过后，在同一诊断配置中登记 **6 次**独立冷启动观察，�
 
 ## 6. 交付与评分
 
-输出 `PREFLIGHT.json`、实际 runner 散列、逐场账本、原始串口、同场映射、可展开的原始帧与复算结果、启动和 QMP 退出证据、冻结资产复核及 `REPORT.md`。同步 OVERVIEW 时分别写明受控栈、真实故障栈与 minidump 的状态。当前可声明真实故障的进程和指令地址已有证据、受控程序四帧可还原。真实 Chromium 符号栈和可读 minidump 等取得原件后再评估加分。 [本地评分规则](../../OVERVIEW-20261111.md#52-决赛评分满分-100统一平台现场评测)
+输出 `PREFLIGHT.json`、实际 runner 散列、逐场账本、原始串口、同场映射、可展开的原始帧与复算结果、启动和 QMP 退出证据、冻结资产复核及 `REPORT.md`。同步 OVERVIEW 时分别写明受控栈、真实故障栈与 minidump 的状态。当前可声明真实故障的进程和指令地址已有证据、受控程序四帧可还原。真实 Chromium 符号栈和可读 minidump 等取得原件后再评估加分。 [本地评分规则](https://github.com/youyi-x/x-kernel-chromium/blob/84f6d37d4b5cf47335f3ab23d00f21ecfe52a378/OVERVIEW-20261111.md#52-决赛评分满分-100统一平台现场评测)
