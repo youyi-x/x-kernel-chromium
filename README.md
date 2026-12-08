@@ -1,27 +1,12 @@
 # x-kernel Chromium Runtime
 
-A personal project for running and benchmarking Chromium on AArch64 x-kernel with Xorg and JWM. It includes QEMU launch tools, reproducible performance measurements, a graphical launcher, a Niri desktop demo, and an ARM64 app store.
+[简体中文](README.zh-CN.md) · [Architecture](docs/architecture.en.md)
 
-这是 [youyi-x](https://github.com/youyi-x) 个人维护的 Chromium 运行与性能测量项目，基于 [openKylin x-kernel](https://gitee.com/openkylin/x-kernel)。支持在 ARM64 Linux 上使用 KVM 或 TCG，也可在 x86-64 Windows、Linux 上使用 TCG。本页性能数据来自麒麟 ARM64 KVM。
+Run and benchmark Chromium 142 on AArch64 x-kernel. The project combines a QEMU launcher, an Xorg/JWM guest session, and a harness for browser startup, rendering, and memory measurements. [openKylin x-kernel](https://gitee.com/openkylin/x-kernel)
 
-## T26 实测
+## Quick start on ARM64 Linux
 
-当前发布版为 **T26 Watchdog Off v2**，包含 Crashpad 和 ext4/JBD2 日志缓冲分配回退。Fast2D 跑了 5 轮，Standard 跑了 2 轮，**7/7 轮通过，每轮 11/11 项**。下表为各模式本批实测的最小值至最大值。
-
-| 指标 | Fast2D（5 轮） | Standard（2 轮） |
-| --- | ---: | ---: |
-| 首帧 | 6.240–7.512 s | 7.108–7.687 s |
-| 页面加载 | 449.8–485.2 ms | 910.0–931.4 ms |
-| Renderer 创建 | 5.642–7.011 s | 6.470–7.121 s |
-| Chromium 进程树峰值 PSS | 390.86–392.39 MiB | 391.03–391.80 MiB |
-
-[逐轮验收、原始指标和资源 SHA-256](submission/local-finals-t23/evidence/t26-watchdog-off-v2/comparison.json)。仓库中的 `submission/local-finals-t23` 和发布包中的 `finals-t25` 是沿用的运行目录名，这批记录对应 T26 内核。
-
-## 下载与运行
-
-### ARM64 KVM 跑分包
-
-[下载跑分包（约 446 MiB）](https://github.com/youyi-x/x-kernel-chromium/releases/download/t26-watchdog-off-v2/t26-watchdog-off-v2-kvm.tar.gz) · [SHA-256](https://github.com/youyi-x/x-kernel-chromium/releases/download/t26-watchdog-off-v2/t26-watchdog-off-v2-kvm.tar.gz.sha256)。宿主需要 ARM64 Linux、QEMU、Python 3.8 或以上、Pillow，以及可读写的 `/dev/kvm`。
+The T26 benchmark bundle requires `qemu-system-aarch64`, read and write access to `/dev/kvm`, Python 3.8 or newer, and Pillow. The commands below verify the downloaded bundle before launching the benchmark.
 
 ```sh
 curl -fLO https://github.com/youyi-x/x-kernel-chromium/releases/download/t26-watchdog-off-v2/t26-watchdog-off-v2-kvm.tar.gz
@@ -33,24 +18,25 @@ sh run.sh --accel kvm --fast-2d --check-only
 sh run.sh --accel kvm --fast-2d
 ```
 
-使用通用兼容模式 Standard 时省略 `--fast-2d`。程序会把加速器、资源校验和测量判定写入本次输出目录。
+Fast2D is tuned for the supplied 2D workload. Omit `--fast-2d` for the general-purpose Standard configuration. The runtime also supports QEMU TCG, including cross-architecture runs on x86-64 Linux or Windows. [Linux and TCG instructions](submission/local-finals-t23/LINUX.md) · [Windows PowerShell and package instructions](submission/local-finals-t23/README.md)
 
-### 完整运行版
+For the full runtime and graphical launcher, use the split ZIP and download script from the release page. [T26 Watchdog Off v2 release](https://github.com/youyi-x/x-kernel-chromium/releases/tag/t26-watchdog-off-v2)
 
-[打开 T26 发布页](https://github.com/youyi-x/x-kernel-chromium/releases/tag/t26-watchdog-off-v2)。下载脚本会获取两个分卷，合并并校验 ZIP。解压后可通过图形启动器运行 Chromium 测试、打开 Niri 桌面或启动 ARM64 应用商店。
+## Published ARM64 KVM results
 
-```sh
-curl -fLO https://github.com/youyi-x/x-kernel-chromium/releases/download/t26-watchdog-off-v2/download-t26-release.sh
-sh download-t26-release.sh
-unzip XKernel-T26-Finals-20261201-Watchdog-Off-v2.zip
-cd XKernel-T26-Finals
-./start-launcher.sh --tab t25
-```
+All seven T26 runs passed all 11 checks. These are the minimum and maximum values observed in that batch.
 
-Windows PowerShell 的入口为 `run.ps1`。Linux 的 KVM、TCG 参数及源码目录所需的镜像和内核文件见 [运行与复现](submission/README.md)。
+| Metric | Fast2D, 5 runs | Standard, 2 runs |
+| --- | ---: | ---: |
+| First frame | 6.240–7.512 s | 7.108–7.687 s |
+| Page load | 449.8–485.2 ms | 910.0–931.4 ms |
+| Renderer creation | 5.642–7.011 s | 6.470–7.121 s |
+| Peak Chromium process-tree PSS | 390.86–392.39 MiB | 391.03–391.80 MiB |
 
-## 源码与许可
+The evidence includes per-run results and asset checksums. The source directory `submission/local-finals-t23` and the archive directory `finals-t25` retain their historical names. [T26 comparison data](submission/local-finals-t23/evidence/t26-watchdog-off-v2/comparison.json)
 
-- [内核补丁与构建基线](patches/README.md)
-- [内核构建说明](docs/building.md)
-- [Apache-2.0 许可](LICENSE)、[第三方来源说明](NOTICE)及[内核许可](kernel/LICENSE)
+## Architecture and source
+
+The host harness checks the QEMU configuration, starts the x-kernel guest, and combines host frame capture with guest browser and memory evidence. The architecture guide explains the launch path and how these observations become a test verdict. [Architecture in English](docs/architecture.en.md) · [Kernel patches](patches/README.md) · [Kernel build guide](docs/building.md)
+
+See the license and notice files for upstream attribution and license terms. [Apache-2.0](LICENSE) · [Third-party notices](NOTICE) · [Kernel license](kernel/LICENSE)
