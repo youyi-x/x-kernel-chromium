@@ -1,7 +1,7 @@
 {
   "schema": "xk-publication-record/1",
   "recorded_local": "2026-10-31T03:06:44.002636+08:00",
-  "remote": "https://github.com/xitoulaoxi-oss/x-kernel-chromium",
+  "remote": "https://github.com/youyi-x/x-kernel-chromium",
   "branch": "checkpoint/trace-ring-20261031",
   "checkpoint_commit": "8992cf0b6a0c83bf5493f876e271775ba8efc3dd",
   "remote_verified_commit": "8992cf0b6a0c83bf5493f876e271775ba8efc3dd",

@@ -1,6 +1,6 @@
 # 下一阶段任务书：先证明取证可信，再定位启动停顿
 
-日期：2026-10-31（香港时间）。已推送阶段分支 [checkpoint/trace-ring-20261031](https://github.com/xitoulaoxi-oss/x-kernel-chromium/tree/checkpoint/trace-ring-20261031)，并经远端查询核对阶段提交 `8992cf0b6a0c83bf5493f876e271775ba8efc3dd`。本文件在推送成功后生成，包含8个短任务；新任务尚未执行。
+日期：2026-10-31（香港时间）。已推送阶段分支 [checkpoint/trace-ring-20261031](https://github.com/youyi-x/x-kernel-chromium/tree/checkpoint/trace-ring-20261031)，并经远端查询核对阶段提交 `8992cf0b6a0c83bf5493f876e271775ba8efc3dd`。本文件在推送成功后生成，包含8个短任务；新任务尚未执行。
 
 ## 已保存的成果及下一步判断
 
