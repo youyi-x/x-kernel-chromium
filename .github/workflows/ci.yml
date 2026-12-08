@@ -48,7 +48,8 @@ jobs:
           python - <<'PY'
           import json, pathlib
           for path in pathlib.Path("evidence").rglob("*.json"):
-              json.loads(path.read_text(encoding="utf-8"))
+              # Archived Windows-generated evidence can have a UTF-8 BOM.
+              json.loads(path.read_text(encoding="utf-8-sig"))
           PY
 
       - name: No screenshots or videos tracked
